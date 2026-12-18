@@ -29,14 +29,27 @@
 
 <main id="main">
 <header id="top" class="intro">
-  <h1>Automation Testing Playground</h1>
-  <p>Latihan Selenium WebDriver + Java + TestNG. Setiap kartu punya <strong>id yang stabil</strong>, panel <em>Locator &amp; Kode</em>, dan hasil aksi yang bisa kamu <code>assert</code>.</p>
-  <div class="stats">
-    <div><b id="statRecords">5</b><span>record tabel</span></div>
-    <div><b id="statProgress">0%</b><span>checklist selesai</span></div>
-    <div><b id="statEvents">0</b><span>aksi tercatat</span></div>
+  <div class="intro-copy">
+    <h1>Automation Testing Playground</h1>
+    <p>Latihan Selenium WebDriver + Java + TestNG. Setiap kartu punya <strong>id yang stabil</strong>, panel <em>Locator &amp; Kode</em>, dan hasil aksi yang bisa kamu <code>assert</code>.</p>
+    <div class="stats">
+      <div><b id="statRecords">5</b><span>record tabel</span></div>
+      <div><b id="statProgress">0%</b><span>checklist selesai</span></div>
+      <div><b id="statEvents">0</b><span>aksi tercatat</span></div>
+      <button id="resetAll" class="btn ghost" type="button">Reset semua state</button>
+    </div>
   </div>
-  <button id="resetAll" class="btn ghost" type="button">Reset semua state</button>
+  <div class="code-window" aria-hidden="true">
+    <div class="window-top"><i></i><i></i><i></i><span>test_script.java</span></div>
+    <div class="code-lines">
+      <p><b>01</b> <em>WebDriver</em> driver = <span>new</span> Chrome();</p>
+      <p><b>02</b> driver.get(<strong>"testlab"</strong>);</p>
+      <p><b>03</b> <em>WebElement</em> input = driver.find(...);</p>
+      <p><b>04</b> input.sendKeys(<strong>"Hello QA"</strong>);</p>
+      <p><b>05</b> Assert.assertTrue(...);</p>
+      <p class="code-success">✓ Test executed successfully</p>
+    </div>
+  </div>
 </header>
 
 <section id="textbox" class="card" data-hint='driver.findElement(By.id("fullName")).sendKeys("Andi");

@@ -265,3 +265,9 @@ if ("IntersectionObserver" in window) {
 
 renderTable();
 updateProgress();
+
+// Tinggi header sticky dipakai agar target anchor tidak tertutup
+const introEl = document.getElementById("top");
+const syncIntro = () => document.documentElement.style.setProperty("--intro-h", getComputedStyle(introEl).position === "sticky" ? introEl.offsetHeight + "px" : "0px");
+if ("ResizeObserver" in window) new ResizeObserver(syncIntro).observe(introEl);
+syncIntro();
