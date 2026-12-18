@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1224">
+  <meta name="description" content="Automation Testing Playground untuk latihan Selenium WebDriver, Java, dan TestNG.">
+  <title>TestLab — Automation Testing Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" aria-label="TestLab home">
+        <span class="brand-mark">T</span><span>test<span class="brand-accent">lab</span></span>
+      </a>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#overview"><span>◫</span> Overview</a>
+        <a class="nav-link" href="#forms"><span>▤</span> Form Elements</a>
+        <a class="nav-link" href="#buttons"><span>◉</span> Buttons & Alerts</a>
+        <a class="nav-link" href="#tables"><span>▦</span> Web Tables</a>
+        <a class="nav-link" href="#widgets"><span>◇</span> Widgets</a>
+        <a class="nav-link" href="#practice"><span>✓</span> Practice Checklist</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-tip">
+          <span class="tip-icon">✦</span>
+          <strong>Practice mode</strong>
+          <p>Semua data bersifat dummy. Aman untuk latihan automation.</p>
+        </div>
+        <div class="profile-mini"><div class="avatar">QA</div><div><strong>QA Learner</strong><small>Student workspace</small></div></div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <div class="breadcrumb">Workspace <span>/</span> Playground</div>
+        <div class="topbar-right"><span class="live-dot"></span> Environment ready <span class="version">v1.0</span></div>
+      </header>
+
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> SELENIUM + TESTNG PRACTICE</div>
+          <h1>Automation Testing<br><span>Playground.</span></h1>
+          <p>Tempat latihan menguji komponen web menggunakan Selenium WebDriver, Java, dan TestNG. Eksplorasi, interaksikan, lalu otomatisasikan.</p>
+          <div class="hero-actions"><a class="btn btn-primary" href="#forms">Start practicing <span>↗</span></a><a class="btn btn-ghost" href="#practice">View checklist</a></div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="code-window"><div class="window-top"><i></i><i></i><i></i><span>test_script.java</span></div>
+            <div class="code-lines"><p><b>01</b> <em>WebDriver</em> driver = ...;</p><p><b>02</b> driver.get(<strong>"testlab"</strong>);</p><p><b>03</b> <span>WebElement</span> input = ...;</p><p><b>04</b> input.sendKeys(<strong>"Hello QA"</strong>);</p><p><b>05</b> Assert.assertTrue(...);</p><p class="code-success">✓ Test executed successfully</p></div>
+          </div><div class="float-chip chip-top">✳ &nbsp; Test automation</div><div class="float-chip chip-bottom"><span class="live-dot"></span> All systems operational</div>
+        </div>
+      </section>
+
+      <section class="stats-grid" aria-label="Playground summary">
+        <article class="stat-card"><div class="stat-icon purple">▤</div><div><small>Test components</small><strong>10 <span>modules</span></strong></div></article>
+        <article class="stat-card"><div class="stat-icon green">⌘</div><div><small>Sample records</small><strong id="recordCount">5 <span>records</span></strong></div></article>
+        <article class="stat-card"><div class="stat-icon orange">✓</div><div><small>Practice progress</small><strong id="statProgress">0% <span>completed</span></strong></div></article>
+        <article class="stat-card"><div class="stat-icon blue">◎</div><div><small>Environment</small><strong>Ready <span>to test</span></strong></div></article>
+      </section>
+
+      <div class="section-heading" id="forms"><div><div class="eyebrow">01 / INPUT CONTROLS</div><h2>Form elements</h2><p>Uji berbagai jenis input dan cara mengambil nilainya.</p></div><span class="section-count">4 COMPONENTS</span></div>
+      <section class="content-grid">
+        <article class="panel">
+          <div class="panel-heading"><div><h3>Text Box</h3><p>Input teks, email, dan alamat.</p></div><span class="tag">FORM</span></div>
+          <form id="profileForm" class="form-stack">
+            <div class="field"><label for="fullName">Full Name <span>*</span></label><input id="fullName" name="fullName" type="text" placeholder="e.g. Alex Johnson" required></div>
+            <div class="field"><label for="email">Email Address <span>*</span></label><input id="email" name="email" type="email" placeholder="alex@example.com" required></div>
+            <div class="field"><label for="currentAddress">Current Address</label><textarea id="currentAddress" name="currentAddress" placeholder="Enter your current address"></textarea></div>
+            <div class="field"><label for="permanentAddress">Permanent Address</label><textarea id="permanentAddress" name="permanentAddress" placeholder="Enter your permanent address"></textarea></div>
+            <div class="button-row"><button class="btn btn-primary" id="submitProfile" type="submit">Submit form <span>→</span></button><button class="btn btn-light" id="resetProfile" type="reset">Reset</button></div>
+          </form>
+          <div class="output" id="profileResult" aria-live="polite">Submission result will appear here.</div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-heading"><div><h3>Checkbox & Radio</h3><p>Pilih satu atau beberapa opsi.</p></div><span class="tag">SELECTION</span></div>
+          <div class="field"><label>Hobbies <small>(multiple selection)</small></label><div class="choice-grid">
+            <label class="choice"><input type="checkbox" name="hobby" id="hobbyGaming" value="Gaming"><span class="fake-check"></span> Gaming</label>
+            <label class="choice"><input type="checkbox" name="hobby" id="hobbyReading" value="Reading"><span class="fake-check"></span> Reading</label>
+            <label class="choice"><input type="checkbox" name="hobby" id="hobbyMusic" value="Music"><span class="fake-check"></span> Music</label>
+            <label class="choice"><input type="checkbox" name="hobby" id="hobbySports" value="Sports"><span class="fake-check"></span> Sports</label>
+          </div></div>
+          <div class="field"><label>Gender <small>(single selection)</small></label><div class="choice-grid">
+            <label class="choice"><input type="radio" name="gender" id="genderMale" value="Male"><span class="fake-radio"></span> Male</label>
+            <label class="choice"><input type="radio" name="gender" id="genderFemale" value="Female"><span class="fake-radio"></span> Female</label>
+            <label class="choice"><input type="radio" name="gender" id="genderOther" value="Other"><span class="fake-radio"></span> Other</label>
+          </div></div>
+          <div class="field"><label for="department">Department</label><select id="department"><option value="">Choose department</option><option>Engineering</option><option>Marketing</option><option>Finance</option><option>Human Resources</option><option>Quality Assurance</option></select></div>
+          <button class="btn btn-primary" id="showChoices" type="button">Get selected values <span>→</span></button>
+          <div class="output" id="choiceResult" aria-live="polite">Selected values will appear here.</div>
+        </article>
+      </section>
+
+      <div class="section-heading" id="buttons"><div><div class="eyebrow">02 / INTERACTIONS</div><h2>Buttons & alerts</h2><p>Latihan click, double click, right click, dan JavaScript alert.</p></div><span class="section-count">3 COMPONENTS</span></div>
+      <section class="content-grid">
+        <article class="panel">
+          <div class="panel-heading"><div><h3>Button actions</h3><p>Gunakan Selenium Actions untuk interaksi khusus.</p></div><span class="tag">ACTIONS</span></div>
+          <div class="button-row wrap"><button id="clickMe" class="btn btn-primary">Click me</button><button id="doubleClickMe" class="btn btn-dark">Double click</button><button id="rightClickMe" class="btn btn-light">Right click</button></div>
+          <div class="output" id="buttonResult" aria-live="polite">Waiting for an action...</div>
+          <div class="divider"></div>
+          <div class="panel-heading compact"><div><h3>Dynamic elements</h3><p>Uji visibility dan enabled state.</p></div></div>
+          <div class="button-row wrap"><button id="showElement" class="btn btn-primary">Show element</button><button id="hideElement" class="btn btn-light">Hide element</button><button id="enableButton" class="btn btn-light">Enable button</button></div>
+          <div id="dynamicText" class="dynamic-box hidden">✓ Dynamic element is now visible.</div>
+          <button id="disabledButton" class="btn btn-disabled" disabled>Disabled button</button>
+        </article>
+        <article class="panel">
+          <div class="panel-heading"><div><h3>JavaScript alerts</h3><p>Uji switchTo().alert(), accept(), dismiss(), sendKeys().</p></div><span class="tag">ALERTS</span></div>
+          <div class="alert-list">
+            <div class="alert-item"><div><strong>Simple alert</strong><small>Menampilkan pesan informasi.</small></div><button id="alertBtn" class="btn btn-light">Trigger</button></div>
+            <div class="alert-item"><div><strong>Confirmation</strong><small>Pilih OK atau Cancel.</small></div><button id="confirmBtn" class="btn btn-light">Trigger</button></div>
+            <div class="alert-item"><div><strong>Prompt dialog</strong><small>Masukkan teks pada dialog.</small></div><button id="promptBtn" class="btn btn-light">Trigger</button></div>
+          </div>
+          <div class="output" id="alertResult" aria-live="polite">Alert interaction result will appear here.</div>
+          <div class="divider"></div>
+          <div class="field"><label for="birthDate">Date picker</label><input type="date" id="birthDate"></div>
+          <div class="field"><label for="fileUpload">Upload file</label><input type="file" id="fileUpload"></div>
+          <button id="checkDateFile" class="btn btn-primary" type="button">Read values <span>→</span></button>
+          <div class="output" id="dateFileResult" aria-live="polite">Date and file details will appear here.</div>
+        </article>
+      </section>
+
+      <div class="section-heading" id="tables"><div><div class="eyebrow">03 / DATA HANDLING</div><h2>Web tables</h2><p>Latihan membaca tabel, mencari data, menambah, dan menghapus baris.</p></div><span class="section-count">DUMMY DATA</span></div>
+      <section class="panel table-panel">
+        <div class="table-toolbar"><div><h3>Employee directory</h3><p>Sample employee records for automation practice.</p></div><div class="table-actions"><input id="tableSearch" type="search" placeholder="Search employees..." aria-label="Search employees"><button id="clearSearch" class="btn btn-light">Clear</button><button id="addRow" class="btn btn-primary">＋ Add record</button></div></div>
+        <div class="table-wrap"><table id="employeeTable"><thead><tr><th>ID</th><th>FIRST NAME</th><th>LAST NAME</th><th>EMAIL</th><th>AGE</th><th>DEPARTMENT</th><th>ACTION</th></tr></thead><tbody>
+          <tr><td>101</td><td>Andi</td><td>Pratama</td><td>andi@example.com</td><td>21</td><td><span class="dept-pill">Engineering</span></td><td><button class="table-delete deleteRow" type="button">Delete</button></td></tr>
+          <tr><td>102</td><td>Siti</td><td>Aisyah</td><td>siti@example.com</td><td>22</td><td><span class="dept-pill">Finance</span></td><td><button class="table-delete deleteRow" type="button">Delete</button></td></tr>
+          <tr><td>103</td><td>Budi</td><td>Santoso</td><td>budi@example.com</td><td>23</td><td><span class="dept-pill">Marketing</span></td><td><button class="table-delete deleteRow" type="button">Delete</button></td></tr>
+          <tr><td>104</td><td>Dewi</td><td>Lestari</td><td>dewi@example.com</td><td>20</td><td><span class="dept-pill">Quality Assurance</span></td><td><button class="table-delete deleteRow" type="button">Delete</button></td></tr>
+          <tr><td>105</td><td>Rizky</td><td>Ramadhan</td><td>rizky@example.com</td><td>24</td><td><span class="dept-pill">Engineering</span></td><td><button class="table-delete deleteRow" type="button">Delete</button></td></tr>
+        </tbody></table></div>
+        <div class="table-footer"><span id="tableResult">Showing 5 records</span><span>Static sample dataset · No database</span></div>
+      </section>
+
+      <div class="section-heading" id="widgets"><div><div class="eyebrow">04 / NAVIGATION</div><h2>Links & widgets</h2><p>Contoh elemen tambahan untuk memperluas skenario pengujian.</p></div><span class="section-count">EXTRA PRACTICE</span></div>
+      <section class="content-grid">
+        <article class="panel">
+          <div class="panel-heading"><div><h3>Useful links</h3><p>Latihan mengambil href dan berpindah tab.</p></div><span class="tag">LINKS</span></div>
+          <a class="link-row" id="homeLink" href="#overview"><span class="link-icon">⌂</span><span><strong>Back to overview</strong><small>Navigate to page top</small></span><b>↗</b></a>
+          <a class="link-row" id="externalLink" href="https://www.selenium.dev/" target="_blank" rel="noopener noreferrer"><span class="link-icon">↗</span><span><strong>Selenium official website</strong><small>Opens in a new tab</small></span><b>↗</b></a>
+        </article>
+        <article class="panel">
+          <div class="panel-heading"><div><h3>Progress tracker</h3><p>Checklist latihan manual atau automation.</p></div><span class="tag">YOUR GOAL</span></div>
+          <div class="progress-top"><strong id="progressLabel">0 of 8 completed</strong><span id="progressPercent">0%</span></div><div class="progress-track"><div id="progressBar"></div></div>
+          <p class="muted-note">Centang skenario setelah kamu berhasil membuat test case di Selenium + TestNG.</p>
+          <a href="#practice" class="text-link">Open practice checklist →</a>
+        </article>
+      </section>
+
+      <div class="section-heading" id="practice"><div><div class="eyebrow">05 / LEARNING PATH</div><h2>Practice checklist</h2><p>Target latihan sebelum quiz.</p></div><span class="section-count">8 TEST CASES</span></div>
+      <section class="panel checklist-panel">
+        <div class="checklist" id="checklist">
+          <label class="task"><input type="checkbox" class="practiceCheck"><span class="task-check"></span><span><strong>Text Box</strong><small>Input data dan verifikasi hasil submit.</small></span><em>01</em></label>
+          <label class="task"><input type="checkbox" class="practiceCheck"><span class="task-check"></span><span><strong>Checkbox</strong><small>Pilih lebih dari satu hobi dan cek statusnya.</small></span><em>02</em></label>
+          <label class="task"><input type="checkbox" class="practiceCheck"><span class="task-check"></span><span><strong>Radio Button & Dropdown</strong><small>Pilih satu radio dan satu opsi dropdown.</small></span><em>03</em></label>
+          <label class="task"><input type="checkbox" class="practiceCheck"><span class="task-check"></span><span><strong>Web Tables</strong><small>Ambil nilai cell dan cari data berdasarkan nama.</small></span><em>04</em></label>
+          <label class="task"><input type="checkbox" class="practiceCheck"><span class="task-check"></span><span><strong>Button Actions</strong><small>Click, double click, dan right click.</small></span><em>05</em></label>
+          <label class="task"><input type="checkbox" class="practiceCheck"><span class="task-check"></span><span><strong>JavaScript Alerts</strong><small>Handle alert, confirmation, dan prompt.</small></span><em>06</em></label>
+          <label class="task"><input type="checkbox" class="practiceCheck"><span class="task-check"></span><span><strong>Dynamic Elements</strong><small>Gunakan explicit wait untuk elemen yang muncul.</small></span><em>07</em></label>
+          <label class="task"><input type="checkbox" class="practiceCheck"><span class="task-check"></span><span><strong>Date Picker & Upload</strong><small>Isi tanggal dan pilih file lokal.</small></span><em>08</em></label>
+        </div>
+      </section>
+      <footer>TESTLAB PLAYGROUND <span>•</span> Built for learning automation testing</footer>
+    </main>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
